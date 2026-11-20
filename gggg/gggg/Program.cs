@@ -4,13 +4,13 @@ using System;
 namespace PROG1
 {
     internal class Program
-    {
+    
         static void Main(string[] args)
         {
             Console.WriteLine("Введите ваше имя:");
             string name = Console.ReadLine();
 
-            string[] voprosy =
+            string[] questions =
             {
                 "Сколько будет 2 плюс 2, умноженное на 2?",
                 "Бревно нужно распилить на 10 частей. Сколько надо сделать распилов?",
@@ -19,15 +19,15 @@ namespace PROG1
                 "5 свечей горело, 2 потухли. Сколько свечей осталось?"
             };
 
-            int[] otvety = { 6, 9, 25, 60, 2 };
+            int[] answer = { 6, 9, 25, 60, 2 };
 
             Random random = new Random();
 
-            string povtor;
+            string replay;
 
             do
             {
-                int kolvoPravilnyhOtvetov = 0;
+                int correctanswers = 0;
 
                 int[] nomera = { 0, 1, 2, 3, 4 };
 
@@ -42,21 +42,21 @@ namespace PROG1
 
                 for (int i = 0; i < 5; i++)
                 {
-                    Console.WriteLine(voprosy[nomera[i]]);
+                    Console.WriteLine(questions[nomera[i]]);
 
-                    int otvetPolzovatelya = int.Parse(Console.ReadLine());
+                    int useranswer = int.Parse(Console.ReadLine());
 
-                    if (otvetPolzovatelya == otvety[nomera[i]])
+                    if (useranswer == answer[nomera[i]])
                     {
-                        kolvoPravilnyhOtvetov++;
+                        correctanswers++;
                     }
                 }
 
                 Console.WriteLine();
-                Console.WriteLine("Количество правильных ответов: " + kolvoPravilnyhOtvetov);
+                Console.WriteLine("Количество правильных ответов: " + correctanswers);
                 Console.WriteLine("Диагноз для " + name + ":");
 
-                switch (kolvoPravilnyhOtvetov)
+                switch (correctanswers)
                 {
                     case 5:
                         Console.WriteLine("Гений! 🧠");
@@ -85,10 +85,10 @@ namespace PROG1
 
                 Console.WriteLine();
                 Console.WriteLine(name + ", хотите пройти тест снова? (да/нет)");
-                povtor = Console.ReadLine().ToLower();
+                replay = Console.ReadLine().ToLower();
 
             }
-            while (povtor == "да");
+            while (replay == "да");
 
             Console.WriteLine("Спасибо за прохождение теста, " + name + "!");
         }
