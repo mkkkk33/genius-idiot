@@ -39,10 +39,10 @@ namespace mk
                     Console.WriteLine("Введите ответ:");
                     int newAnswer = Convert.ToInt32(Console.ReadLine());
 
-                    File.AppendAllText("qystion.txt",
+                    File.AppendAllText("question.txt",
                         $"{newQuestion};{newAnswer}{Environment.NewLine}");
 
-                    questions = File.ReadAllLines("qystion.txt");
+                    questions = File.ReadAllLines("question.txt");
 
                     Console.WriteLine("Вопрос добавлен!");
                 }
@@ -74,7 +74,7 @@ namespace mk
 
                         questions = newQuestions;
 
-                        File.WriteAllLines("qystion.txt", questions);
+                        File.WriteAllLines("question.txt", questions);
 
                         Console.WriteLine("Вопрос удален!");
                     }
