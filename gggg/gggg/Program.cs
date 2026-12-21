@@ -20,7 +20,7 @@ namespace mk
                 }
             }
 
-            string[] questions = File.ReadAllLines("questions.txt");
+            List<string> questions = File.ReadAllLines("questions.txt").Where(line => !string.IsNullOrWhiteSpace(line)).ToList();
 
             Console.WriteLine("Введите ФИО:");
             string name = Console.ReadLine()!;
@@ -47,7 +47,7 @@ namespace mk
                 else if (choice == 3)
                 {
                     Console.WriteLine("Введите вопрос:");
-                    string newQuestion = Console.ReadLine()!;
+                    string newQuestion = Console.ReadLine().Trim().TrimEnd('?') + "?";
 
                     Console.WriteLine("Введите ответ:");
                     int newAnswer = Convert.ToInt32(Console.ReadLine());
@@ -55,13 +55,13 @@ namespace mk
                     File.AppendAllText("questions.txt",
                         $"{newQuestion}{newAnswer}{Environment.NewLine}");
 
-                    questions = File.ReadAllLines("questions.txt");
+                    questions = File.ReadAllLines("questions.txt").ToList();
 
                     Console.WriteLine("Вопрос добавлен!");
                 }
                 else if (choice == 4)
                 {
-                    for (int i = 0; i < questions.Length; i++)
+                    for (int i = 0; i < questions.Count; i++)
                     {
                         string[] parts = questions[i].Split('?');
                         Console.WriteLine($"{i + 1}. {parts[0]} ?");
@@ -70,17 +70,17 @@ namespace mk
                     Console.WriteLine("Введите номер вопроса:");
                     int number = Convert.ToInt32(Console.ReadLine());
 
-                    if (number >= 1 && number <= questions.Length)
+                    if (number >= 1 && number <= questions.Count)
                     {
-                        string[] newQuestions = new string[questions.Length - 1];
+                        List<string> newQuestions = [];
 
                         int j = 0;
 
-                        for (int i = 0; i < questions.Length; i++)
+                        for (int i = 0; i < questions.Count; i++)
                         {
                             if (i != number - 1)
                             {
-                                newQuestions[j] = questions[i];
+                                newQuestions.Add(questions[i]);
                                 j++;
                             }
                         }
@@ -107,9 +107,9 @@ namespace mk
             }
         }
 
-        static void StartTest(string name, string[] questions)
+        static void StartTest(string name, List<string> questions)
         {
-            if (questions.Length == 0)
+            if (questions.Count == 0)
             {
                 Console.WriteLine("Вопросов нет!");
                 return;
@@ -121,7 +121,7 @@ namespace mk
             {
                 int right = 0;
 
-                int[] numbers = new int[questions.Length];
+                int[] numbers = new int[questions.Count];
 
                 for (int i = 0; i < numbers.Length; i++)
                 {
@@ -160,7 +160,7 @@ namespace mk
                     }
                 }
 
-                int percent = right * 100 / questions.Length;
+                int percent = right * 100 / questions.Count;
 
                 string diagnosis;
 
@@ -202,15 +202,22 @@ namespace mk
         }
         static void ShowResults()
         {
-            Console.WriteLine();
-            Console.WriteLine(string.Format("|{0, -10}|{1, -25}|{2, -10}|", "Имя", "Число верных ответов", "Диагноз"));
-            Console.WriteLine("-------------------------------------------------");
-            string[] result = File.ReadAllLines("results.txt");
-            foreach (string line in result)
+            if (File.Exists("results.txt"))
             {
-                string[] parts = line.Split(';');
-                Console.WriteLine(string.Format("|{0, -10}|{1, -25}|{2, -10}|", parts[0], parts[1], parts[2]));
+                Console.WriteLine();
+                Console.WriteLine(string.Format("|{0, -10}|{1, -25}|{2, -10}|", "Имя", "Число верных ответов", "Диагноз"));
                 Console.WriteLine("-------------------------------------------------");
+                string[] result = File.ReadAllLines("results.txt");
+                foreach (string line in result)
+                {
+                    string[] parts = line.Split(';');
+                    Console.WriteLine(string.Format("|{0, -10}|{1, -25}|{2, -10}|", parts[0], parts[1], parts[2]));
+                    Console.WriteLine("-------------------------------------------------");
+                }
+            }
+            else
+            {
+                Console.WriteLine("Результатов пока нет");
             }
         }
     }
